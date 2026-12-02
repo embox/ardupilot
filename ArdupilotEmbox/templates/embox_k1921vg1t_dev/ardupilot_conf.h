@@ -15,7 +15,7 @@
 #define HAL_GPIO_C_LED_PIN     (47)
 
 #undef HAL_GPIO_LED_ON
-#define HAL_GPIO_LED_ON      0
+#define HAL_GPIO_LED_ON      1 /* we couldn't use 0 */
 
 /*===============> Inertial <=============== */
 #define EMBOX_INS_STUB
@@ -23,7 +23,6 @@
 //#define HAL_INS_PROBE_LIST PROBE_IMU_SPI(Invensensev3, "ICM42688P", ROTATION_YAW_90);
 //#define HAL_INS_PROBE_LIST PROBE_IMU_SPI(Invensense, "mpu6000", ROTATION_YAW_90);
 
-/*===============> BARO <=============== */
 /*===============> BARO <=============== */
 // #define HAL_BARO_ALLOW_INIT_NO_BARO
 
