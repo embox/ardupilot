@@ -10,6 +10,8 @@
 
 using namespace Embox;
 
+extern const AP_HAL::HAL& hal;
+
 /*
   build a 16 bit dshot packet from an 11 bit throttle/command value:
   11 bits value, 1 bit telemetry request, 4 bit checksum
@@ -70,8 +72,9 @@ void RCOutput::dshot_write(uint8_t chan, uint16_t period_us) {
   uint16_t value = 0;
   struct motor_msg msg = {0};
   struct motor_dev *motor_dev;
+  bool armed = hal.util->get_soft_armed();
 
-  if (period_us != 0) {
+  if (period_us != 0 && armed) {
     uint16_t pwm = constrain_int16(period_us, 1000, 2000);
     value = MIN(2 * (pwm - 1000), 1999);
     // dshot values are from 48 to 2047, 0 means off
