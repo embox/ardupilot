@@ -3,6 +3,11 @@
 #include <cstdint>
 #include <stdio.h>
 
+#if AP_SIM_ENABLED
+#include <AP_HAL/SIMState.h>
+extern const AP_HAL::HAL& hal;
+#endif
+
 using namespace Embox;
 
 
@@ -111,10 +116,28 @@ void RCOutput::write(uint8_t chan, uint16_t period_us)
     channels[chan].value = period_us;
     if (_corked) {
         _pending_mask |= (1U << chan);
-    } else if (is_dshot_protocol(channels[chan].group->mode)) {
-        dshot_write(chan, period_us);
     } else {
-        pwm_set_duty(channels[chan].group->dev, channels[chan].local_idx, channels[chan].value * NSEC_PER_USEC);
+        output_channel(chan);
+    }
+}
+
+void RCOutput::output_channel(uint8_t chan)
+{
+    const auto &channel = channels[chan];
+#if AP_SIM_ENABLED
+    hal.simstate->pwm_output[chan] = channel.value;
+
+    // Only channels selected by SIM_OH_MASK also drive hardware.
+    const auto *sitl = AP::sitl();
+    if (sitl == nullptr || !(sitl->on_hardware_output_enable_mask & (1U << chan))) {
+        return;
+    }
+#endif
+
+    if (is_dshot_protocol(channel.group->mode)) {
+        dshot_write(chan, channel.value);
+    } else {
+        pwm_set_duty(channel.group->dev, channel.local_idx, channel.value * NSEC_PER_USEC);
     }
 }
 
@@ -185,11 +208,7 @@ void RCOutput::push(void)
     }
     for (uint8_t chan = 0; chan < n; chan++) {
         if ((1U << chan) & _pending_mask) {
-            if (is_dshot_protocol(channels[chan].group->mode)) {
-                dshot_write(chan, channels[chan].value);
-            } else {
-                pwm_set_duty(channels[chan].group->dev, channels[chan].local_idx, channels[chan].value * NSEC_PER_USEC);
-            }
+            output_channel(chan);
         }
     }
     _pending_mask = 0;

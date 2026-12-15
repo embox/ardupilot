@@ -39,6 +39,8 @@ namespace Embox {
         enum output_mode get_output_mode(uint32_t& chmask) override;
 
     private:
+        void output_channel(uint8_t chan);
+
         struct pwm_group groups[GROUPS_NUM];
         struct pwm_channel channels[CHANNELS_NUM];
         uint8_t ngroups;
