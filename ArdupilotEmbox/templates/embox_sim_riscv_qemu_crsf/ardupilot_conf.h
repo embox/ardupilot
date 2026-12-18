@@ -1,20 +1,7 @@
 
-// #define HAL_BARO_ALLOW_INIT_NO_BARO
-// #define EMBOX_INS_STUB
-
 /*===============> MATH <=============== */
 // #undef HAL_WITH_EKF_DOUBLE
 // #define HAL_WITH_EKF_DOUBLE 1
-
-/*===============> BARO <=============== */
-// #undef AP_BARO_ENABLED
-// #define AP_BARO_ENABLED 1
-
-// #undef AP_BARO_BACKEND_DEFAULT_ENABLED
-// #define AP_BARO_BACKEND_DEFAULT_ENABLED 0
-
-// #undef AP_BARO_DUMMY_ENABLED
-// #define AP_BARO_DUMMY_ENABLED 1
 
 /*===============> AHRS <=============== */
 #undef AP_AHRS_ENABLED

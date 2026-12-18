@@ -1,20 +1,7 @@
 
-// #define HAL_BARO_ALLOW_INIT_NO_BARO
-// #define EMBOX_INS_STUB
-
 /*===============> MATH <=============== */
 // #undef HAL_WITH_EKF_DOUBLE
 // #define HAL_WITH_EKF_DOUBLE 1
-
-/*===============> BARO <=============== */
-// #undef AP_BARO_ENABLED
-// #define AP_BARO_ENABLED 1
-
-// #undef AP_BARO_BACKEND_DEFAULT_ENABLED
-// #define AP_BARO_BACKEND_DEFAULT_ENABLED 0
-
-// #undef AP_BARO_DUMMY_ENABLED
-// #define AP_BARO_DUMMY_ENABLED 1
 
 /*===============> AHRS <=============== */
 #undef AP_AHRS_ENABLED
@@ -42,3 +29,20 @@
 /*=============> RC_TELEM <============ */
 #undef HAL_CRSF_TELEM_ENABLED
 #define HAL_CRSF_TELEM_ENABLED 1
+
+/*===============> LEDs <=============== */
+#undef AP_NOTIFY_GPIO_LED_3_ENABLED
+#define AP_NOTIFY_GPIO_LED_3_ENABLED 1
+
+/* GPIOC(GPIO2).13 */
+#undef HAL_GPIO_A_LED_PIN
+#define HAL_GPIO_A_LED_PIN (45)
+/* GPIOC(GPIO2).14 */
+#undef HAL_GPIO_B_LED_PIN
+#define HAL_GPIO_B_LED_PIN (46)
+/* GPIOC(GPIO3).15 */
+#undef HAL_GPIO_C_LED_PIN
+#define HAL_GPIO_C_LED_PIN (47)
+
+#undef HAL_GPIO_LED_ON
+#define HAL_GPIO_LED_ON 1
