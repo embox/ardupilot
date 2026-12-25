@@ -1,43 +1,25 @@
 
-/*===============> LEDs <=============== */
-#undef  AP_NOTIFY_GPIO_LED_3_ENABLED
-#define AP_NOTIFY_GPIO_LED_3_ENABLED 1
+/*===============> MATH <=============== */
+// #undef HAL_WITH_EKF_DOUBLE
+// #define HAL_WITH_EKF_DOUBLE 1
 
-/* GPIOF(GPIO5).10 */
-#undef  HAL_GPIO_A_LED_PIN
-#define HAL_GPIO_A_LED_PIN     (90)
-/* GPIOF(GPIO5).11 */
-#undef  HAL_GPIO_B_LED_PIN
-#define HAL_GPIO_B_LED_PIN     (91)
-/* GPIOF(GPIO5).12 */
-#undef  HAL_GPIO_C_LED_PIN
-#define HAL_GPIO_C_LED_PIN     (92)
+/*===============> INS <================ */
+#define HAL_INS_PROBE_LIST PROBE_IMU_SPI(Invensensev3, "ICM42688P", ROTATION_ROLL_180_YAW_90 );
 
-#undef HAL_GPIO_LED_ON
-#define HAL_GPIO_LED_ON      1
-
-/*===============> Inertial <=============== */
-//#define EMBOX_INS_STUB
-//#define HAL_INS_PROBE_LIST PROBE_IMU_SPI(BMI160, "BMI160")
-#define HAL_INS_PROBE_LIST PROBE_IMU_SPI(Invensensev3, "ICM42688P", ROTATION_YAW_90);
-//#define HAL_INS_PROBE_LIST PROBE_IMU_SPI(Invensense, "mpu6000", ROTATION_YAW_90);
+#define AP_SIM_INS_ENABLED 0
+#define AP_SIM_INS_FILE_ENABLED 0
 
 /*===============> BARO <=============== */
-// #define HAL_BARO_ALLOW_INIT_NO_BARO
-
+#undef AP_BARO_ENABLED
 #define AP_BARO_ENABLED 1
-//#define AP_BARO_BMP280_ENABLED 1
+
 #undef AP_BARO_SPL06_ENABLED
 #define AP_BARO_SPL06_ENABLED 1
+
 #define AP_BARO_PROBE_EXT_PARAMETER_ENABLED 1
-// BIT MASK 0:BMP085,1:BMP280,2:MS5611,3:MS5607,4:MS5637,5:FBM320,6:DPS280,7:LPS25H,8:Keller,9:MS5837,10:BMP388,11:SPL06,12:MSP,13:BMP581
 #define HAL_BARO_PROBE_EXT_DEFAULT 0x802
 
-// #undef AP_BARO_BACKEND_DEFAULT_ENABLED
-// #define AP_BARO_BACKEND_DEFAULT_ENABLED 0
-
-// #undef AP_BARO_DUMMY_ENABLED
-// #define AP_BARO_DUMMY_ENABLED 1
+#define AP_SIM_BARO_ENABLED 0
 
 /*===============> AHRS <=============== */
 #undef AP_AHRS_ENABLED
@@ -50,8 +32,6 @@
 // #define AP_AHRS_DCM_ENABLED 1
 
 /*============> RC_PROTOCOL <=========== */
-// #define EMBOX_RCOUTPUT_DEBUG
-
 #undef AP_RCPROTOCOL_ENABLED
 #define AP_RCPROTOCOL_ENABLED 1
 
@@ -67,3 +47,20 @@
 /*=============> RC_TELEM <============ */
 #undef HAL_CRSF_TELEM_ENABLED
 #define HAL_CRSF_TELEM_ENABLED 1
+
+/*===============> LEDs <=============== */
+#undef AP_NOTIFY_GPIO_LED_3_ENABLED
+#define AP_NOTIFY_GPIO_LED_3_ENABLED 1
+
+/* GPIOF(GPIO5).10 */
+#undef HAL_GPIO_A_LED_PIN
+#define HAL_GPIO_A_LED_PIN (90)
+/* GPIOF(GPIO5).11 */
+#undef HAL_GPIO_B_LED_PIN
+#define HAL_GPIO_B_LED_PIN (91)
+/* GPIOF(GPIO5).12 */
+#undef HAL_GPIO_C_LED_PIN
+#define HAL_GPIO_C_LED_PIN (92)
+
+#undef HAL_GPIO_LED_ON
+#define HAL_GPIO_LED_ON 1

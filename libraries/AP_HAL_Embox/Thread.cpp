@@ -70,11 +70,12 @@ namespace Embox {
                           name, strerror(r));
         }
 
-        r = pthread_create(&_ctx, NULL, &Thread::_run_trampoline, this);
+        r = pthread_create(&_ctx, &attr, &Thread::_run_trampoline, this);
         if (r != 0) {
             AP_HAL::panic("Failed to create thread '%s': %s",
                           name, strerror(r));
         }
+        pthread_attr_destroy(&attr);
 
         _started = true;
 
