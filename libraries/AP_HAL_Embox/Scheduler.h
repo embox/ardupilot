@@ -91,10 +91,16 @@ namespace Embox {
         // newly-created thread
         uint8_t calculate_thread_priority(priority_base base, int8_t priority) const;
 
+#ifdef EMBOX_SCHEDULER_SINGLE	
+        SchedulerThread _hal_thread{FUNCTOR_BIND_MEMBER(&Scheduler::_hal_task, void), *this};
+        void _hal_task();
+		uint32_t _hal_task_counter = 0;
+#else
         SchedulerThread _timer_thread{FUNCTOR_BIND_MEMBER(&Scheduler::_timer_task, void), *this};
         SchedulerThread _io_thread{FUNCTOR_BIND_MEMBER(&Scheduler::_io_task, void), *this};
         SchedulerThread _rcin_thread{FUNCTOR_BIND_MEMBER(&Scheduler::_rcin_task, void), *this};
         SchedulerThread _uart_thread{FUNCTOR_BIND_MEMBER(&Scheduler::_uart_task, void), *this};
+#endif	
 
         void _timer_task();
         void _io_task();

@@ -25,6 +25,8 @@
 #include <AP_HAL/AP_HAL.h>
 #include <AP_Math/AP_Math.h>
 
+#include "Scheduler.h"
+
 #define STACK_POISON 0xBEBACAFE
 
 extern const AP_HAL::HAL& hal;
@@ -53,29 +55,35 @@ namespace Embox {
     }
 
     bool Thread::start(const char* name, int policy, int prio) {
+        int r;
+
         if (_started) {
             return false;
         }
 
-        struct sched_param param = {.sched_priority = prio};
-        pthread_attr_t attr;
-        int r;
+		if (policy == -1) {
+			r = pthread_create(&_ctx, NULL, &Thread::_run_trampoline, this);
+		}
+		else {
+			struct sched_param param = {.sched_priority = prio};
+			pthread_attr_t attr;
 
-        pthread_attr_init(&attr);
+			pthread_attr_init(&attr);
 
-        if ((r = pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED)) != 0 ||
-            (r = pthread_attr_setschedpolicy(&attr, policy)) != 0 ||
-            (r = pthread_attr_setschedparam(&attr, &param)) != 0) {
-            AP_HAL::panic("Failed to set attributes for thread '%s': %s",
-                          name, strerror(r));
-        }
+			if ((r = pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED)) != 0 ||
+				(r = pthread_attr_setschedpolicy(&attr, policy)) != 0 ||
+				(r = pthread_attr_setschedparam(&attr, &param)) != 0) {
+				AP_HAL::panic("Failed to set attributes for thread '%s': %s",
+							name, strerror(r));
+			}
 
-        r = pthread_create(&_ctx, &attr, &Thread::_run_trampoline, this);
-        if (r != 0) {
-            AP_HAL::panic("Failed to create thread '%s': %s",
-                          name, strerror(r));
-        }
-        pthread_attr_destroy(&attr);
+			r = pthread_create(&_ctx, &attr, &Thread::_run_trampoline, this);
+			pthread_attr_destroy(&attr);
+		}
+		if (r != 0) {
+			AP_HAL::panic("Failed to create thread '%s': %s",
+						name, strerror(r));
+		}
 
         _started = true;
 
@@ -124,8 +132,12 @@ namespace Embox {
                 // we've lost sync - restart
                 next_run_usec = AP_HAL::micros64();
             } else {
-                // Scheduler::from(hal.scheduler)->microsleep(dt);
+				
+#ifdef EMBOX_SCHEDULER_SINGLE
+                Scheduler::from(hal.scheduler)->microsleep(dt);
+#else
                 usleep(dt);
+#endif
             }
             next_run_usec += _period_usec;
 

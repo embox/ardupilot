@@ -1,4 +1,7 @@
+
 #include "Scheduler.h"
+
+#ifndef EMBOX_SCHEDULER_SINGLE
 
 #include <algorithm>
 #include <errno.h>
@@ -353,3 +356,5 @@ bool Scheduler::thread_create(AP_HAL::MemberProc proc, const char* name, uint32_
 
     return true;
 }
+
+#endif /* !EMBOX_SCHEDULER_SINGLE */	
